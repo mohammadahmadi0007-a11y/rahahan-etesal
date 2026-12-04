@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>اتصال و انفصال واگن‌ها و لکوموتیو</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --card-inner: rgba(15, 23, 42, 0.65);
+            --primary: #6366f1;
+            --accent: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --highlight-bg: #facc15;
+            --highlight-text: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e1b4b 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-bottom: 32px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 20px 18px;
+            text-align: center;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .channel-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(168, 85, 247, 0.22));
+            color: #e0e7ff;
+            text-decoration: none;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            white-space: nowrap;
+        }
+
+        .bale-logo {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            border-radius: 6px;
+        }
+
+        .channel-id {
+            color: #c084fc;
+            font-weight: 800;
+        }
+
+        h1 { font-size: 1.32rem; font-weight: 800; margin-bottom: 8px; line-height: 1.5; }
+        .subtitle { color: var(--text-muted); font-size: 0.84rem; line-height: 1.65; }
+
+        .search-sticky {
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            background: rgba(30, 41, 59, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .search-box { position: relative; display: flex; align-items: center; }
+        .search-icon { position: absolute; right: 14px; font-size: 1rem; pointer-events: none; opacity: 0.8; }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1.5px solid var(--border);
+            color: var(--text-main);
+            padding: 12px 40px 12px 38px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); }
+
+        .clear-btn {
+            position: absolute;
+            left: 10px;
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-main);
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .clear-btn.visible { display: flex; }
+
+        .quick-tags {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-top: 9px;
+            scrollbar-width: none;
+        }
+        .quick-tags::-webkit-scrollbar { display: none; }
+
+        .q-chip {
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #c7d2fe;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .search-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .match-badge { color: #a5b4fc; font-weight: 700; }
+        .toggle-all-btn {
+            background: transparent;
+            border: none;
+            color: #c084fc;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .cat-tabs::-webkit-scrollbar { display: none; }
+
+        .cat-tab {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .cat-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .sections-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        }
+        .section-card.has-match { border-color: rgba(168, 85, 247, 0.7); }
+
+        .section-header {
+            padding: 16px 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.35);
+            user-select: none;
+        }
+        .section-title-wrap { display: flex; flex-direction: column; gap: 5px; }
+        .page-pill {
+            display: inline-block;
+            width: fit-content;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 2px 9px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .section-title { font-size: 1rem; font-weight: 800; color: var(--text-main); line-height: 1.5; }
+        .chevron { font-size: 0.9rem; color: var(--text-muted); transition: transform 0.25s ease; flex-shrink: 0; }
+        .section-card.open .chevron { transform: rotate(180deg); }
+
+        .section-body {
+            padding: 16px 18px 20px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .section-card.open .section-body { display: flex; }
+
+        .sub-heading {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #c084fc;
+            margin-top: 6px;
+            padding-right: 10px;
+            border-right: 3px solid var(--accent);
+        }
+
+        .text-para {
+            font-size: 0.92rem;
+            line-height: 1.9;
+            color: #e2e8f0;
+            text-align: justify;
+        }
+
+        .media-card {
+            background: #0a101d;
+            border: 1.5px solid rgba(99, 102, 241, 0.55);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+        .media-card:active {
+            transform: scale(0.99);
+            border-color: var(--accent);
+        }
+        .svg-stage {
+            width: 100%;
+            background: #111827;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .svg-stage svg {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            display: block;
+        }
+        .media-caption-bar {
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            color: #e0e7ff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: rgba(30, 41, 59, 0.92);
+        }
+        .zoom-hint {
+            background: rgba(99, 102, 241, 0.28);
+            color: #c7d2fe;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            white-space: nowrap;
+        }
+
+        @keyframes wristUpL {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(-7deg); }
+        }
+        @keyframes wristUpR {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(7deg); }
+        }
+        @keyframes pinLock {
+            0%, 20% { transform: translateX(14px); }
+            55%, 100% { transform: translateX(0); }
+        }
+        @keyframes liftULink {
+            0%, 15% { transform: translate(0, 0) rotate(0deg); }
+            55%, 85% { transform: translate(18px, -18px) rotate(-14deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes dropULink {
+            0%, 15% { transform: translate(0, 0) rotate(0deg); }
+            55%, 85% { transform: translate(22px, -20px) rotate(14deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes earHookDrop {
+            0%, 15% { transform: translate(-22px, -28px) rotate(-12deg); opacity: 0.75; }
+            45%, 90% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-22px, -28px) rotate(-12deg); opacity: 0.75; }
+        }
+        @keyframes earPinClose {
+            0%, 42% { transform: translateY(-22px); opacity: 0.35; }
+            55%, 90% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-22px); opacity: 0.35; }
+        }
+        @keyframes turnHandle {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(-0.88); }
+        }
+        @keyframes indicatorSlide {
+            0%, 20% { transform: translate(-10px, -10px); fill: #ef4444; }
+            60%, 100% { transform: translate(0, 0); fill: #10b981; }
+        }
+        @keyframes rodLiftUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes wagonPullRight {
+            0%, 25% { transform: translateX(0); }
+            65%, 90% { transform: translateX(18px); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes swingAside {
+            0%, 20% { transform: rotate(0deg); }
+            60%, 90% { transform: rotate(-18deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes knuckleSwing {
+            0%, 20% { transform: rotate(0deg); }
+            60%, 90% { transform: rotate(24deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes arrowPulse {
+            0%, 100% { opacity: 0.65; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+
+        .anim-wrist-l { transform-origin: 100px 108px; animation: wristUpL 2.3s ease-in-out infinite; }
+        .anim-wrist-r { transform-origin: 340px 108px; animation: wristUpR 2.3s ease-in-out infinite; }
+        .anim-pin-lock { animation: pinLock 2.6s ease-in-out infinite; }
+        .anim-lift-u { transform-origin: 270px 115px; animation: liftULink 2.8s ease-in-out infinite; }
+        .anim-drop-u { transform-origin: 205px 128px; animation: dropULink 2.8s ease-in-out infinite; }
+        .anim-ear-u { transform-origin: 162px 86px; animation: earHookDrop 3.2s ease-in-out infinite; }
+        .anim-ear-pin { animation: earPinClose 3.2s ease-in-out infinite; }
+        .anim-turn { transform-origin: 220px 114px; animation: turnHandle 1.7s ease-in-out infinite; }
+        .anim-ind { animation: indicatorSlide 2.8s ease-in-out infinite; }
+        .anim-rod { animation: rodLiftUp 2.2s ease-in-out infinite; }
+        .anim-sep { animation: wagonPullRight 3.2s ease-in-out infinite; }
+        .anim-swing { transform-origin: 230px 105px; animation: swingAside 3s ease-in-out infinite; }
+        .anim-knuckle { transform-origin: 206px 110px; animation: knuckleSwing 2.8s ease-in-out infinite; }
+        .anim-arrow { transform-box: fill-box; transform-origin: center; animation: arrowPulse 1.6s ease-in-out infinite; }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(5, 8, 18, 0.96);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox-top {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .lightbox-title { color: #f8fafc; font-size: 0.92rem; font-weight: 800; }
+        .lightbox-close {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lightbox-stage {
+            width: 100%;
+            max-width: 680px;
+            background: #111827;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+        .lightbox-stage svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .bullet-item {
+            background: var(--card-inner);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.85;
+            color: #f1f5f9;
+            position: relative;
+            padding-right: 26px;
+        }
+        .bullet-item::before {
+            content: "•";
+            position: absolute;
+            right: 11px;
+            top: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        mark {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 1px 4px;
+            border-radius: 5px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 20px;
+            color: var(--text-muted);
+            display: none;
+        }
+        .empty-state.visible { display: block; }
+        .footer-note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute; pointer-events:none;">
+    <defs>
+        <pattern id="ballastPat" width="24" height="14" patternUnits="userSpaceOnUse">
+            <rect width="24" height="14" fill="#292524"/>
+            <circle cx="5" cy="5" r="3" fill="#44403c"/>
+            <circle cx="15" cy="4" r="2.5" fill="#57534e"/>
+            <circle cx="10" cy="10" r="3.2" fill="#1c1917"/>
+            <circle cx="20" cy="10" r="2.8" fill="#44403c"/>
+        </pattern>
+        <linearGradient id="steelBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="50%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="steelLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="50%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+        <linearGradient id="rustSteel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#78716c"/>
+            <stop offset="50%" stop-color="#57534e"/>
+            <stop offset="100%" stop-color="#292524"/>
+        </linearGradient>
+        <linearGradient id="locoGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#166534"/>
+            <stop offset="100%" stop-color="#052e16"/>
+        </linearGradient>
+        <linearGradient id="coachBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+        </linearGradient>
+        <linearGradient id="uniformGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#15803d"/>
+            <stop offset="100%" stop-color="#14532d"/>
+        </linearGradient>
+        <linearGradient id="uniformBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e40af"/>
+            <stop offset="100%" stop-color="#172554"/>
+        </linearGradient>
+        <linearGradient id="redValve" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#991b1b"/>
+        </linearGradient>
+        <linearGradient id="leatherGlove" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d6d3d1"/>
+            <stop offset="100%" stop-color="#78716c"/>
+        </linearGradient>
+        <linearGradient id="whiteGlove" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+    </defs>
+</svg>
+
+<div class="container">
+    <div class="hero-card">
+        <a href="https://ble.ir/seir_harekat" target="_blank" rel="noopener" class="channel-badge">
+            <span>اختصاصی از کانال <span class="channel-id" dir="ltr">@seir_harekat</span></span>
+            <svg class="bale-logo" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-label="بله">
+                <defs>
+                    <linearGradient id="baleBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#10b981"/>
+                        <stop offset="100%" stop-color="#059669"/>
+                    </linearGradient>
+                </defs>
+                <rect width="36" height="36" rx="10" fill="url(#baleBg)"/>
+                <path d="M18 7C11.9 7 7 11.4 7 16.9c0 3.1 1.6 5.9 4.1 7.7L9.8 29l4.8-2.2c1.1.3 2.2.4 3.4.4 6.1 0 11-4.4 11-9.9S24.1 7 18 7z" fill="#ffffff"/>
+                <path d="M13.5 17.2l3.1 3.1 6.1-6.2" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+        <h1>اتصال و انفصال واگن‌ها و لکوموتیو</h1>
+        <p class="subtitle">استخراج شده از pdf بدون تغیر و حذف محتواها</p>
+    </div>
+
+    <div class="search-sticky">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" class="search-input" placeholder="جستجوی کلمه در کل جزوه (مثلاً: سرپنجه، یونی کوپلر، دالگاژ...)" autocomplete="off">
+            <button id="clear-btn" class="clear-btn" onclick="clearSearch()" title="پاک کردن جستجو">✕</button>
+        </div>
+        <div class="quick-tags">
+            <button class="q-chip" onclick="quickSearch('سرپنجه')">سرپنجه</button>
+            <button class="q-chip" onclick="quickSearch('حلقه یو')">حلقه یو</button>
+            <button class="q-chip" onclick="quickSearch('قلاب اتوماتیک')">قلاب اتوماتیک</button>
+            <button class="q-chip" onclick="quickSearch('یونی کوپلر')">یونی کوپلر</button>
+            <button class="q-chip" onclick="quickSearch('دالگاژ')">دالگاژ</button>
+            <button class="q-chip" onclick="quickSearch('تامپون')">تامپون</button>
+            <button class="q-chip" onclick="quickSearch('کالای خطرناک')">کالای خطرناک</button>
+            <button class="q-chip" onclick="quickSearch('چراغ')">عملیات در شب</button>
+        </div>
+        <div class="search-meta">
+            <span id="search-status">نمایش کل ۱۰ بخش جزوه (۱۷ صفحه)</span>
+            <button class="toggle-all-btn" id="toggle-all-btn" onclick="toggleAll()">بستن همه بخش‌ها</button>
+        </div>
+    </div>
+
+    <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-tab active" data-cat="all" onclick="setCategory('all', this)">همه بخش‌ها</button>
+        <button class="cat-tab" data-cat="chain" onclick="setCategory('chain', this)">قلاب‌های زنجیری</button>
+        <button class="cat-tab" data-cat="auto" onclick="setCategory('auto', this)">قلاب‌های اتوماتیک</button>
+        <button class="cat-tab" data-cat="mixed" onclick="setCategory('mixed', this)">اتوماتیک به زنجیری</button>
+        <button class="cat-tab" data-cat="tips" onclick="setCategory('tips', this)">نکات مهم</button>
+        <button class="cat-tab" data-cat="loco" onclick="setCategory('loco', this)">لکوموتیو به واگن</button>
+        <button class="cat-tab" data-cat="safety" onclick="setCategory('safety', this)">ورود و خروج بین واگن‌ها</button>
+        <button class="cat-tab" data-cat="hazmat" onclick="setCategory('hazmat', this)">کالاهای خطرناک</button>
+    </div>
+
+    <div class="sections-list" id="sections-list"></div>
+
+    <div class="empty-state" id="empty-state">
+        <div style="font-size: 2rem; margin-bottom: 8px;">🔎</div>
+        <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">عبارتی با این مشخصات پیدا نشد</div>
+        <div style="font-size: 0.82rem;">کلمه دیگری را جستجو کنید یا دکمه پاک کردن را بزنید.</div>
+    </div>
+
+    <div class="footer-note">
+        تهیه‌کننده جزوه: حمید یادگاری • شرکت مهندسی صنایع گستر ریلی امین (بهار ۱۴۰۳)
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-top">
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <button class="lightbox-close" onclick="forceCloseLightbox()">✕ بستن</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+</div>
+
+<script>
+const SVG_DIAGRAMS = {
+    1: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="10" y="185" width="440" height="5" fill="#94a3b8"/>
+        <rect x="8" y="12" width="60" height="150" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="392" y="12" width="60" height="150" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <line x1="68" y1="32" x2="392" y2="32" stroke="url(#steelBody)" stroke-width="11"/>
+        <rect x="186" y="22" width="88" height="20" rx="4" fill="url(#steelLight)"/>
+        <rect x="68" y="72" width="28" height="22" rx="4" fill="url(#redValve)" stroke="#fca5a5"/>
+        <line x1="82" y1="64" x2="82" y2="102" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <text x="82" y="56" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">۱. شیر بسته</text>
+        <rect x="364" y="72" width="28" height="22" rx="4" fill="url(#redValve)" stroke="#fca5a5"/>
+        <line x1="378" y1="64" x2="378" y2="102" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <text x="378" y="56" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">۲. شیر بسته</text>
+        <path d="M 386 96 Q 418 158 370 158" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+        <rect x="358" y="148" width="20" height="18" rx="4" fill="url(#redValve)"/>
+        <circle cx="230" cy="68" r="18" fill="#fed7aa"/>
+        <path d="M 213 62 Q 230 46 247 62" fill="#1e293b"/>
+        <rect x="198" y="88" width="64" height="58" rx="14" fill="url(#uniformGreen)"/>
+        <line x1="210" y1="88" x2="210" y2="120" stroke="#facc15" stroke-width="4.5"/>
+        <line x1="250" y1="88" x2="250" y2="120" stroke="#facc15" stroke-width="4.5"/>
+        <path d="M 204 146 L 184 182 L 208 182" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="172" y="176" width="28" height="12" rx="5" fill="#090d16"/>
+        <path d="M 256 146 L 268 182 L 246 182" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="256" y="176" width="28" height="12" rx="5" fill="#090d16"/>
+        <g class="anim-wrist-l">
+            <path d="M 96 86 Q 124 166 206 134" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 96 86 Q 124 166 206 134" fill="none" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+            <rect x="200" y="118" width="26" height="24" rx="4" fill="url(#steelLight)" stroke="#f8fafc"/>
+            <rect x="182" y="114" width="26" height="28" rx="7" fill="url(#leatherGlove)" stroke="#44403c"/>
+        </g>
+        <g class="anim-wrist-r">
+            <path d="M 364 86 Q 336 166 254 134" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 364 86 Q 336 166 254 134" fill="none" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+            <rect x="234" y="118" width="26" height="24" rx="4" fill="url(#redValve)" stroke="#fecaca"/>
+            <rect x="252" y="114" width="26" height="28" rx="7" fill="url(#leatherGlove)" stroke="#44403c"/>
+        </g>
+        <path d="M 230 110 L 230 84 M 221 93 L 230 82 L 239 93" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" class="anim-arrow"/>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">طریقه باز کردن سرپنجه: بستن شیرها ← حرکت مچ دو دست به سمت بالا ↑</text>
+    </svg>`,
+
+    2: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="195" width="460" height="40" fill="url(#ballastPat)"/>
+        <rect x="28" y="10" width="404" height="142" rx="8" fill="url(#coachBlue)" stroke="#60a5fa" stroke-width="1.5"/>
+        <rect x="115" y="16" width="230" height="134" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+        <rect x="130" y="42" width="200" height="102" rx="5" fill="url(#rustSteel)" stroke="#a8a29e" stroke-width="2"/>
+        <rect x="155" y="130" width="16" height="22" rx="3" fill="url(#steelLight)"/>
+        <rect x="289" y="130" width="16" height="22" rx="3" fill="url(#steelLight)"/>
+        <g class="anim-pin-lock">
+            <rect x="312" y="76" width="38" height="11" rx="3" fill="url(#steelLight)" stroke="#fff"/>
+            <rect x="334" y="68" width="10" height="28" rx="3" fill="#10b981"/>
+        </g>
+        <circle cx="372" cy="82" r="14" fill="#10b981" class="anim-arrow"/>
+        <path d="M 366 82 L 370 86 L 379 77" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="230" y="34" fill="#6ee7b7" font-size="11.5" text-anchor="middle" font-weight="bold">پل سالن مسافری بالا و ضامن آن قفل است ✓</text>
+        <rect x="44" y="148" width="372" height="20" rx="3" fill="url(#steelBody)"/>
+        <rect x="52" y="152" width="44" height="22" rx="4" fill="url(#rustSteel)"/>
+        <rect x="364" y="152" width="44" height="22" rx="4" fill="url(#rustSteel)"/>
+        <path d="M 222 156 L 222 174 C 222 186 240 186 240 172" fill="none" stroke="url(#steelLight)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 148 156 Q 138 190 162 184" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 312 156 Q 322 190 298 184" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">اطمینان از بالا بودن پل بین سالن‌ها و قفل بودن ضامن برای جلوگیری از سقوط</text>
+    </svg>`,
+
+    3: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="195" width="460" height="40" fill="url(#ballastPat)"/>
+        <rect x="8" y="24" width="54" height="145" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="398" y="24" width="54" height="145" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="195" y="34" width="72" height="82" rx="14" fill="url(#uniformBlue)"/>
+        <path d="M 204 116 L 192 188 L 216 188" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 256 116 L 268 188 L 244 188" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 62 96 L 112 96 C 132 96 132 126 110 126 C 98 126 96 114 106 110" fill="none" stroke="url(#steelLight)" stroke-width="13" stroke-linecap="round"/>
+        <line x1="398" y1="102" x2="276" y2="102" stroke="url(#steelBody)" stroke-width="12"/>
+        <rect x="288" y="92" width="46" height="20" rx="4" fill="url(#steelLight)"/>
+        <line x1="311" y1="112" x2="311" y2="152" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="311" cy="154" r="8" fill="#334155"/>
+        <g class="anim-lift-u">
+            <rect x="118" y="92" width="164" height="22" rx="11" fill="none" stroke="#f59e0b" stroke-width="8"/>
+            <rect x="172" y="76" width="54" height="15" rx="7" fill="url(#whiteGlove)" stroke="#64748b"/>
+            <rect x="172" y="114" width="54" height="15" rx="7" fill="url(#whiteGlove)" stroke="#64748b"/>
+            <path d="M 142 74 L 166 48 M 150 48 L 166 48 L 166 64" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <rect x="62" y="152" width="90" height="22" fill="url(#steelBody)"/>
+        <ellipse cx="154" cy="163" rx="10" ry="30" fill="url(#steelLight)" stroke="#475569" stroke-width="1.5"/>
+        <rect x="308" y="152" width="90" height="22" fill="url(#steelBody)"/>
+        <ellipse cx="306" cy="163" rx="10" ry="30" fill="url(#steelLight)" stroke="#475569" stroke-width="1.5"/>
+        <text x="230" y="20" fill="#fef08a" font-size="11" text-anchor="middle" font-weight="bold">گرفتن طرفین حلقه یو با کف دو دست ← حرکت به جلو و بالا</text>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">طریقه گرفتن حلقه یو و پرهیز از رها کردن ناگهانی زنجیر</text>
+    </svg>`,
+
+    4: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="188" width="460" height="47" fill="url(#ballastPat)"/>
+        <rect x="14" y="182" width="432" height="5" fill="#94a3b8"/>
+        <rect x="24" y="24" width="412" height="48" rx="6" fill="url(#rustSteel)" stroke="#78716c" stroke-width="1.5"/>
+        <circle cx="64" cy="54" r="24" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="396" cy="54" r="24" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M 222 72 L 222 104 C 222 120 246 120 246 102" fill="none" stroke="url(#steelLight)" stroke-width="12" stroke-linecap="round"/>
+        <rect x="292" y="72" width="18" height="28" rx="4" fill="#64748b" stroke="#cbd5e1"/>
+        <path d="M 234 98 Q 268 114 301 94" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="301" cy="94" r="11" fill="#10b981" class="anim-arrow"/>
+        <path d="M 296 94 L 300 98 L 307 90" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="301" y="130" fill="#6ee7b7" font-size="10.5" text-anchor="middle" font-weight="bold">رکاب زنجیر ✓</text>
+        <rect x="132" y="72" width="20" height="28" rx="4" fill="#64748b" stroke="#cbd5e1"/>
+        <path d="M 102 72 Q 112 126 142 94" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round"/>
+        <rect x="134" y="84" width="16" height="18" rx="4" fill="url(#redValve)"/>
+        <circle cx="142" cy="94" r="11" fill="#10b981" class="anim-arrow"/>
+        <path d="M 137 94 L 141 98 L 148 90" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="142" y="130" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-weight="bold">جایگاه سرپنجه ✓</text>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">محل قرار گرفتن زنجیر اضافی و سرپنجه لوله هوا روی بدنه واگن</text>
+    </svg>`,
+
+    5: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="178" width="460" height="57" fill="#334155"/>
+        <line x1="95" y1="178" x2="60" y2="235" stroke="#94a3b8" stroke-width="6"/>
+        <line x1="365" y1="178" x2="400" y2="235" stroke="#94a3b8" stroke-width="6"/>
+        <rect x="26" y="18" width="408" height="38" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <g transform="translate(275, 56)">
+            <rect x="26" y="0" width="16" height="78" rx="4" fill="url(#steelBody)"/>
+            <rect x="18" y="74" width="32" height="44" rx="14" fill="none" stroke="url(#steelLight)" stroke-width="8"/>
+            <g class="anim-arrow">
+                <line x1="-2" y1="30" x2="70" y2="108" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+                <line x1="70" y1="30" x2="-2" y2="108" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <text x="34" y="142" fill="#fca5a5" font-size="11" text-anchor="middle" font-weight="bold">غلط: آویزان تا زمین ✕</text>
+        </g>
+        <g transform="translate(105, 56)">
+            <rect x="24" y="0" width="20" height="36" rx="4" fill="#f59e0b"/>
+            <rect x="18" y="32" width="32" height="26" rx="11" fill="none" stroke="#10b981" stroke-width="8"/>
+            <line x1="-10" y1="22" x2="78" y2="22" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" class="anim-turn"/>
+            <text x="34" y="86" fill="#6ee7b7" font-size="11" text-anchor="middle" font-weight="bold">صحیح: پیچانده تا آخر ✓</text>
+        </g>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">زنجیر باید تا آخرین حد پیچانده شود تا به تجهیزات خط برخورد نکند</text>
+    </svg>`,
+
+    6: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="195" width="460" height="40" fill="url(#ballastPat)"/>
+        <rect x="8" y="24" width="54" height="145" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="398" y="24" width="54" height="145" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="195" y="34" width="72" height="82" rx="14" fill="url(#uniformBlue)"/>
+        <path d="M 204 116 L 192 188 L 216 188" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 256 116 L 268 188 L 244 188" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 62 96 L 112 96 C 130 96 130 122 110 122" fill="none" stroke="url(#steelLight)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 398 96 L 348 96 C 330 96 330 122 350 122" fill="none" stroke="url(#steelLight)" stroke-width="12" stroke-linecap="round"/>
+        <line x1="118" y1="100" x2="342" y2="100" stroke="#f59e0b" stroke-width="10"/>
+        <rect x="204" y="90" width="52" height="20" rx="5" fill="url(#steelBody)" stroke="#cbd5e1"/>
+        <g class="anim-turn">
+            <line x1="230" y1="100" x2="230" y2="142" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="230" cy="144" r="8" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="214" y="114" width="32" height="18" rx="6" fill="url(#whiteGlove)" stroke="#64748b"/>
+        </g>
+        <rect x="62" y="152" width="90" height="22" fill="url(#steelBody)"/>
+        <ellipse cx="154" cy="163" rx="10" ry="30" fill="url(#steelLight)" stroke="#475569" stroke-width="1.5"/>
+        <rect x="308" y="152" width="90" height="22" fill="url(#steelBody)"/>
+        <ellipse cx="306" cy="163" rx="10" ry="30" fill="url(#steelLight)" stroke="#475569" stroke-width="1.5"/>
+        <text x="230" y="20" fill="#fef08a" font-size="11" text-anchor="middle" font-weight="bold">سفت نمودن زنجیر و قرار دادن دستگیره در ضامن</text>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">باز کردن هوا: ابتدا شیر واگن مقابل، سپس شیر سمت لکوموتیو</text>
+    </svg>`,
+
+    7: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="22" y="76" width="160" height="62" rx="8" fill="url(#steelBody)" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="278" y="76" width="160" height="62" rx="8" fill="url(#steelBody)" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="164" y="62" width="132" height="90" rx="14" fill="url(#rustSteel)" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="234" y="76" width="44" height="22" rx="5" fill="#0f172a" stroke="#64748b"/>
+        <rect x="242" y="80" width="28" height="14" rx="4" class="anim-ind"/>
+        <path d="M 148 158 L 234 96 M 218 96 L 236 94 L 230 112" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow"/>
+        <text x="230" y="34" fill="#6ee7b7" font-size="11.5" text-anchor="middle" font-weight="bold">داخل بودن شاخص = درگیری کامل قلاب اتوماتیک ✓</text>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">توجه به شاخص قلاب اتوماتیک و کشش جزئی به جلو برای اطمینان</text>
+    </svg>`,
+
+    8: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="182" width="460" height="53" fill="url(#ballastPat)"/>
+        <rect x="10" y="176" width="440" height="6" fill="#94a3b8"/>
+        <rect x="22" y="42" width="160" height="92" rx="8" fill="url(#rustSteel)" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="62" cy="154" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="148" cy="154" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="182" y="84" width="30" height="24" rx="4" fill="url(#steelLight)"/>
+        <g class="anim-sep">
+            <rect x="242" y="32" width="165" height="102" rx="8" fill="url(#rustSteel)" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="282" cy="154" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="368" cy="154" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+            <rect x="212" y="84" width="30" height="24" rx="4" fill="#f59e0b"/>
+            <path d="M 262 126 L 262 154 L 246 162" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" class="anim-rod"/>
+            <path d="M 206 168 L 248 144 M 234 142 L 250 143 L 243 157" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <text x="230" y="20" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-weight="bold">انفصال قلاب اتوماتیک در خط مستقیم (نه در قوس)</text>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">قرار دادن واگن‌ها در خط مستقیم و بالا کشیدن دستگیره قلاب اتوماتیک</text>
+    </svg>`,
+
+    9: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="176" width="460" height="59" fill="url(#ballastPat)"/>
+        <rect x="10" y="172" width="440" height="5" fill="#94a3b8"/>
+        <rect x="14" y="68" width="225" height="54" rx="6" fill="url(#rustSteel)" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="44" y="86" width="48" height="16" rx="8" fill="#1c1917" stroke="#57534e" stroke-width="1.5"/>
+        <path d="M 225 22 L 392 22 C 406 22 414 32 414 46 L 414 152 C 414 166 402 174 388 174 L 315 174 C 298 174 286 156 276 138 L 225 130 Z" fill="url(#rustSteel)" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="322" cy="158" r="9" fill="#1c1917" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="388" cy="118" r="12" fill="url(#steelBody)" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="388" y1="98" x2="388" y2="138" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 236 106 L 138 106 C 122 106 116 96 116 80 L 116 66 L 140 66 L 140 84 L 236 84 Z" fill="url(#steelLight)" stroke="#fef08a" stroke-width="2"/>
+        <g class="anim-ear-u">
+            <path d="M 14 58 L 122 58" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+            <rect x="122" y="46" width="66" height="24" rx="12" fill="none" stroke="#f59e0b" stroke-width="8"/>
+        </g>
+        <g class="anim-ear-pin">
+            <rect x="114" y="42" width="12" height="32" rx="4" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5"/>
+        </g>
+        <path d="M 52 192 L 154 114 M 136 115 L 156 112 L 150 131" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow"/>
+        <text x="172" y="24" fill="#fef08a" font-size="11.5" text-anchor="middle" font-weight="bold">چنگک گوشواره یونی کوپلر ← ورود حلقه یو + قفل ضامن ✓</text>
+        <text x="230" y="222" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">قرار گرفتن حلقه یو داخل گوشواره کناری قلاب یونی کوپلر و مهار با ضامن</text>
+    </svg>`,
+
+    10: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="24" y="24" width="412" height="36" rx="6" fill="url(#rustSteel)" stroke="#78716c"/>
+        <rect x="34" y="42" width="26" height="24" rx="5" fill="url(#redValve)"/>
+        <path d="M 47 66 L 47 162" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
+        <line x1="115" y1="78" x2="345" y2="78" stroke="url(#steelLight)" stroke-width="7" stroke-linecap="round" class="anim-rod"/>
+        <path d="M 275 152 L 168 86 M 174 100 L 166 84 L 184 84" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow"/>
+        <g class="anim-swing">
+            <rect x="212" y="62" width="58" height="84" rx="10" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+            <path d="M 284 106 L 340 106 M 328 97 L 342 106 L 328 115" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">بالا کشیدن اهرم ضامن و کنار زدن قلاب اتوماتیک با فشار پشت و نیروی پاها</text>
+    </svg>`,
+
+    11: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="26" y="54" width="116" height="78" rx="8" fill="url(#rustSteel)" stroke="#94a3b8"/>
+        <rect x="318" y="54" width="116" height="78" rx="8" fill="url(#rustSteel)" stroke="#94a3b8"/>
+        <rect x="142" y="78" width="176" height="28" rx="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+        <rect x="200" y="66" width="60" height="52" rx="8" fill="#38bdf8"/>
+        <line x1="230" y1="66" x2="230" y2="34" stroke="#fef08a" stroke-width="6" stroke-linecap="round" class="anim-turn"/>
+        <rect x="134" y="58" width="14" height="70" rx="4" fill="#10b981" class="anim-arrow"/>
+        <text x="230" y="22" fill="#6ee7b7" font-size="11.5" text-anchor="middle" font-weight="bold">استفاده الزامی از زنجیر جغجغه و قفل پشت‌بند ✓</text>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">قلاب جغجغه و قفل پشت‌بند برای جلوگیری از انفصال واگن‌ها حین حرکت</text>
+    </svg>`,
+
+    12: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="10" y="184" width="440" height="5" fill="#94a3b8"/>
+        <rect x="26" y="12" width="408" height="126" rx="10" fill="url(#locoGreen)" stroke="#4ade80" stroke-width="1.5"/>
+        <circle cx="66" cy="84" r="26" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="394" cy="84" r="26" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M 118 76 L 118 156" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 342 76 L 342 156" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+        <rect x="172" y="46" width="116" height="60" rx="10" fill="url(#rustSteel)" stroke="#cbd5e1" stroke-width="2"/>
+        <g class="anim-drop-u">
+            <rect x="210" y="106" width="40" height="48" rx="18" fill="none" stroke="#f59e0b" stroke-width="8"/>
+        </g>
+        <path d="M 136 130 L 200 130 M 186 121 L 202 130 L 186 139" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow"/>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">حلقه یو تعبیه‌شده داخل قلاب اتوماتیک لکوموتیو برای اتصال به واگن زنجیری</text>
+    </svg>`,
+
+    13: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="190" width="460" height="45" fill="url(#ballastPat)"/>
+        <rect x="10" y="184" width="440" height="5" fill="#94a3b8"/>
+        <rect x="26" y="12" width="408" height="128" rx="10" fill="url(#locoGreen)" stroke="#4ade80" stroke-width="1.5"/>
+        <rect x="26" y="30" width="408" height="8" fill="#facc15"/>
+        <rect x="26" y="40" width="408" height="10" fill="#ea580c"/>
+        <circle cx="66" cy="96" r="26" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="394" cy="96" r="26" fill="url(#steelBody)" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="172" y="64" width="116" height="64" rx="10" fill="url(#rustSteel)" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="194" y="74" width="34" height="46" rx="6" fill="#f59e0b" stroke="#fef08a" stroke-width="2" class="anim-knuckle"/>
+        <path d="M 284 44 L 230 90 M 246 88 L 228 92 L 234 74" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="anim-arrow"/>
+        <text x="230" y="218" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">اطمینان از بیرون بودن زبانه قلاب اتوماتیک پیش از اتصال</text>
+    </svg>`,
+
+    14: `<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="176" width="460" height="59" fill="url(#ballastPat)"/>
+        <rect x="10" y="170" width="440" height="6" fill="#94a3b8"/>
+        <rect x="18" y="18" width="165" height="112" rx="8" fill="url(#locoGreen)" stroke="#4ade80" stroke-width="1.5"/>
+        <rect x="18" y="68" width="165" height="10" fill="#facc15"/>
+        <circle cx="58" cy="150" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="142" cy="150" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="277" y="18" width="165" height="112" rx="8" fill="url(#rustSteel)" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="318" cy="150" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="402" cy="150" r="19" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="183" y="76" width="94" height="24" rx="5" fill="url(#steelLight)"/>
+        <path d="M 164 118 L 164 148 L 148 154" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" class="anim-rod"/>
+        <path d="M 296 118 L 296 148 L 312 154" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" class="anim-rod"/>
+        <path d="M 206 168 L 172 144 M 176 156 L 170 142 L 186 142" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" class="anim-arrow"/>
+        <path d="M 254 168 L 288 144 M 274 142 L 290 142 L 284 156" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" class="anim-arrow"/>
+        <text x="230" y="216" fill="#f8fafc" font-size="10.5" text-anchor="middle" font-weight="bold">بستن شیر هوا ← جدا کردن سرپنجه ← کشیدن یکی از دستگیره‌ها به بالا ↑</text>
+    </svg>`
+};
+
+const SECTIONS_DATA = [
+    {
+        id: "sec-1",
+        cat: "all",
+        page: "صفحه ۱",
+        title: "شناسنامه جزوه آموزشی",
+        blocks: [
+            { type: "para", text: "مرکز آموزشهای تخصصی ریلی راه آهن ج.ا.ا" },
+            { type: "para", text: "اتصال و انفصال واگنها ولکوموتیو" },
+            { type: "para", text: "ویژه آموزش در عمل مانورچی" },
+            { type: "para", text: "تهیه کننده : حمید یادگاری" },
+            { type: "para", text: "شرکت مهندسی صنایع گستر ریلی امین" },
+            { type: "para", text: "بهار ۱۴۰۳" }
+        ]
+    },
+    {
+        id: "sec-2",
+        cat: "chain",
+        page: "صفحات ۲ تا ۵",
+        title: "طریقه انفصال قلابهای زنجیری از یکدیگر",
+        blocks: [
+            { type: "sub", text: "اتصال وانفصال واگنها ولكوموتيو - طريقه انفصال قلابهای زنجیری از یکدیگر" },
+            { type: "para", text: "توجه داشته باشید که پوشیدن لباس کار مناسب و استفاده از تجهیزات حفاظت فردی که توضیحات بیشتری در این مورد در درس حفاظت و ایمنی داده شده است. اولین اصل میباشد و بارها در ایستگاههای مختلف راه آهن به علت عدم توجه به این مهم شاهد بروز خسارات جانی به مامورین مانور بوده ایم که چه بسا در بسیاری از موارد همکارانمان دچار نقص عضو شده و صدمات غیر قابل جبرانی را تحمل نموده اند و یا بعضاً جان خود را از دست داده اند." },
+            { type: "para", text: "به هنگام انجام عملیات انفصال واگنها تنها زمانی مجاز به رفتن بین واگنها هستیم که از توقف کامل وسیله نقلیه مطمئن شده و تامپونها به هم چسبیده باشند. در ضمن چه موقع رفتن بین واگنها چه موقع بیرون آمدن بایستی در جهت حرکت وسیله نقلیه و از سمت لکوموتیوران اقدام نمود. جهت انفصال واگنها ابتدا باید شیر هوای دو وسیله مقابل را ببندیم و تقدم با بستن شیر هوای سمت لکوموتیو می باشد. پس از اطمینان از بسته شدن شیرهای هوا، اقدام به جدا نمودن لوله های لاستیکی از محل سرپنجه مینمائیم. به طوریکه با دو دست خود طرفین سرپنجه ها را گرفته و با حرکت مچهای دست به سمت بالا لوله های هوا را از یکدیگر جدا مینمائیم" },
+            { type: "caption", diagram: 1, text: "طریقه باز کردن سرپنجه" },
+            { type: "para", text: "با توجه به فشارهوای داخل لوله ها ، هیچگاه قبل از بستن کامل شیر هوا ، اقدام به جدا نمودن لوله های لاستیکی نکنید زیرا احتمال بروز ضربه های فوق العاده سنگین به بدن مخصوصاً ، ناحيه سروصورت خیلی زیاد میباشد در صورتیکه نسبت به انفصال سالنهای مسافری اقدام می کنید توجه ویژه ای به بالا بودن پلهای بین سالنها و استقرار صحيح ضامن مربوطه نمائید . بارها شاهد بوده ایم که به هنگام قلاب کردن سالنها ، پل مربوطه بر روی سر افراد مانورچی سقوط کرده و باعث مصدومیت و شکستگی سر آنها شده است" },
+            { type: "caption", diagram: 2, text: "پل سالن مسافری" },
+            { type: "para", text: "پس از انجام مراحل فوق الذكر ، بايد دستگیره زنجیر قلاب کشش را از ضامن مربوطه خارج کرده و پس از اینکه زنجیر را باندازه کافی شل نمودیم با دقت کافی و استفاده از کف دو دست به طوریکه دهانه حلقه یو را از طرفین به صورت کاملاً محکم گرفته و با حرکت به جلو و سپس بالا عمل انفصال را انجام دهیم" },
+            { type: "caption", diagram: 3, text: "طریقه گرفتن حلقه یو" },
+            { type: "para", text: "توجه داشته باشید که در این مرحله اگر زنجیر قلاب را به طور ناگهانی و یکباره رها کنید. احتمال برخورد به بدن شما بسیار زیاد بوده و در نتیجه ایجاد ضرب خوردگی و شکستگی استخوان می شود. توجه کنید که اگر محل استقرار ركاب زنجیر و لوله هوا که در کنار محل قلاب روی بدنه واگن پیش بینی شده سالم باشد باید دهانه قلاب و سرپنجه لوله هوای منفصل شده را در محل خود قرار دهید" },
+            { type: "caption", diagram: 4, text: "محل قرار گرفتن زنجیر اضافی" },
+            { type: "para", text: "در غیر اینصورت دستگیره زنجیر کشش را تا حد ممکن پیچانده تا طول زنجیر در کوتاهترین وضعیت ممکن قرار گیرد." },
+            { type: "para", text: "انجام اینکار به این دلیل صورت میگیرد که از برخورد احتمالی این قطعات با سایر قسمتهای واگن و یا تجهیزات نصب شده روی خط در حین حرکت جلوگیری شود." },
+            { type: "caption", diagram: 5, text: "زنجیر باید تا آخرین حد پیچانده شود" }
+        ]
+    },
+    {
+        id: "sec-3",
+        cat: "chain",
+        page: "صفحات ۵ و ۶",
+        title: "طریقه اتصال قلابهای زنجیری به یکدیگر",
+        blocks: [
+            { type: "para", text: "موارد استفاده از لباس کار ، انجام عملیات پس از توقف کامل و رفتن و بیرون آمدن بین واگنها دقیقاً همانند مورد پیش گفته است و در مورد اتصال واگنها نیز باید توجه داشته باشید که با کف دو دست دهانه حلقه یو را محکم گرفته و با حرکت به سمت بالا و جلو در محل مربوطه قرار دهید." },
+            { type: "para", text: "در بسیاری از موارد شاهد بوده ایم که انگشتان دست افراد مانورچی مخصوصاً انگشتان کوچک دستها به علت کونیک ) مخروطی ( بودن قلاب بین زنجیر و چنگک قلاب مانده و دچار شکستگی و یا حتی در بعضی از موارد قطع شده است پس از اتصال زنجیر و قلاب نسبت به سفت نمودن زنجیر اقدام و پس از آن دستگیره مربوطه را در محل خود قرار داده و ضامن میکنیم . باید توجه داشت که همواره زنجیر قلاب سمت لکوموتیو به قلاب روبرو انداخته شود مگر در موارد اختلاف تامپون جزئی که در این صورت بایستی زنجیر قلاب واگنی که تامپون آن پائین تر است را به قلاب واگن روبرویی انداخت این عمل به خاطر این موضوع صورت میگیرد که در مواقعیکه خط دچار افتادگی باشد احتمال جدا شدن زنجیر از قلاب واگنی که سطح آن پائین تر است وجود خواهد داشت." },
+            { type: "caption", diagram: 6, text: "سفت نمودن زنجیر" },
+            { type: "para", text: "و در مورد باز کردن هوای قطار نیز پس از اتصال سر پنجه ها باید اول شیر واگن سمت مخالف لکوموتیو را باز نمود و سپس شیر واگن سمت لکوموتیو را باز نمائیم ." }
+        ]
+    },
+    {
+        id: "sec-4",
+        cat: "auto",
+        page: "صفحات ۷ و ۸",
+        title: "شناسایی اصول اتصال و انفصال قلابهای اتوماتیک به یکدیگر",
+        blocks: [
+            { type: "sub", text: "- طريقه اتصال قلابهای اتوماتیک به یکدیگر" },
+            { type: "para", text: "به هنگام انجام عملیات به منظور اتصال دیزلهای قلاب اتوماتیک به واگنهای قلاب اتوماتیک و یا واگن به واگن بایستی دقت شود که زبانه قلاب اتوماتیک طرفین بیرون باشد، سپس به لکوموتیوران علامت اتصال داده تا با حرکت آهسته و بدون زدن ضربه محكم عمل اتصال صورت گیرد و پس از اتصال جهت اطمینان از درگیر شدن قلابها باید به شاخص قلاب توجه کنیم ، داخل بودن شاخص نشاندهنده در گیری قلاب میباشد و همچنین بایستی علامت دهیم تاکمی به جلو رفته و از انجام اتصال صحيح مطمئن شویم ." },
+            { type: "caption", diagram: 7, text: "شاخص قلاب اتوماتیک" },
+            { type: "sub", text: "- طريقه انفصال قلابهای اتوماتیک از یکدیگر" },
+            { type: "para", text: "در انفصال ، زبانه قلابهای اتوماتیک معمولاً در قوسها آزاد نمیشود و عمل انفصال واگنها یا امکان پذیر نیست و یا به سختی صورت میگیرد لذا در این موارد بایستی واگنهای مورد نظر را در خط مستقیم قرار داده تا عمل انفصال به سادگی صورت پذیرد ." },
+            { type: "para", text: "در بعضی از موارد دیده شده است که زبانه قلاب واگنها گیر کرده و پس از بالا کشیدن دستگیره قلاب اتوماتیک نیز خلاص نمیشود ، این مورد معمولاً در مناطق گرمسیر و یا فصول گرم سال امکان وقوع بیشتری یافته و مامورین را دچار مشکل مینماید که جهت رفع معضل باید مراتب را به اطلاع مامورین پست بازدید رسانیده تا عملیات لازم جهت آزاد سازی قلابها صورت گیرد." },
+            { type: "caption", diagram: 8, text: "انفصال قلاب اتوماتیک" }
+        ]
+    },
+    {
+        id: "sec-5",
+        cat: "mixed",
+        page: "صفحات ۸ تا ۱۰",
+        title: "اتصال و انفصال واگنهای قلاب اتوماتیک به زنجیری و بالعکس",
+        blocks: [
+            { type: "para", text: "در این مورد بایستی دقت شود تا حتماً واگن اتومات دارای تامپون باشد خیلی اوقات دیده شده است که در حین مانور, مامورین دقت لازم را نداشته و به علت هدایت واگنهای زنجیری روی واگنهای اتومات فاقد تامپون باعث بروز خساراتی به واگنها شده اند. جهت اتصال ميان قلاب زنجیری و قلابهای اتوماتیک پیش بینی ابزاری به شرح ذیل شده است ." },
+            { type: "para", text: "در مورد قلابهای نوع ویلسون زنجیر کشش به والیک بلندی که از دهانه قلاب عبور می نماید وصل است و در مورد قلابهای یونی کوپلر زائده ای در کنار قلاب پیش بینی شده به نام گوشواره که زنجیر کشش داخل آن قرار گرفته و به وسیله ضامنی قفل و مهار می شود." },
+            { type: "caption", diagram: 9, text: "گوشواره قلاب اتوماتیک" },
+            { type: "para", text: "زمانیکه باید دو واگن مجهز به قلاب زنجیری و یونی کوپلر را به یکدیگر متصل نمائیم باید مانورچی قلاب اتوماتیک را که بسیار سنگین نیز می باشد از امتداد مستقیم منحرف نماید. تا محل اتصال زنجیر و یا اصطلاحاً گوشواره روبروی هوک قلاب مقابل قرار گیرد برای این منظور باید مامور ذیربط پشت خود را به قلاب اتومات چسبانده و با دست راست دستگیره یا اهرم ضامن مربوطه را گرفته و به سمت بالا کشیده و با فشاری که از ناحیه پشت به قلاب می آورد آنرا به کنار بزند. دقت شود که با استفاده از نیروی زانوها و زاویه مناسب پا از فشار زیاد به ستون فقرات و کمر کاسته شود . پس از کنار رفتن قلاب باید الزاماً از زنجیر جغجغه استفاده شده و در نهایت با استفاده از پشت بند قلابها را نسبت به یکدیگر قفل نمود در این مورد حوادث بیشماری را داریم که به علت عدم استفاده از قفل پشت بند واگنها در حین حرکت از یکدیگر منفصل شده و معضلاتی در سیر و حرکت قطارها ایجاد شده است." },
+            { type: "caption", diagram: 10, text: "اهرم ضامن قلاب اتوماتیک" },
+            { type: "caption", diagram: 11, text: "قلاب جغجغه - اتصال قلاب اتوماتیک به زنجیر" }
+        ]
+    },
+    {
+        id: "sec-6",
+        cat: "tips",
+        page: "صفحات ۱۰ تا ۱۲",
+        title: "نکات مهم در هنگام اتصال و انفصال انواع واگنها",
+        blocks: [
+            {
+                type: "bullets",
+                items: [
+                    "موقع باز و یا جمع کردن قلابهای زنجیری دقت نمایید که سروصورت خود را در زیر قلاب و یا قسمت بالای قلاب قرار ندهید زیرا علاوه بر اینکه ممکن است دستتان با ضرب از روی دستگیره سرخورده و به صورت خودتان اصابت نماید، احتمال دارد موقع حرکت به جلو و یا عقب واگنها ، دستگیره قلاب به سمت بالا و یا پائین ضرباتی را وارد نماید که در برخی موارد علاوه برایجاد شکستگی فک و آسیب به دست و یا چشم افراد شاهد خساراتی نظیر ضربات مغزی نیز بوده ایم .",
+                    "به هنگام اتصال دیزل به واگنها و ضرورت انجام مانور به صورت دالگاژ بایستی حتماً دقت شود تا کلیه واگنهای مورد مانور به یکدیگر متصل باشند برای اطمینان خاطر باید قطار را کمی به جلو کشیده و از اتصال کلیه واگنها به یکدیگر مطمئن شویم بارها پیش آمده است که به علت قلاب نبودن واگنی در قطار به هنگام دالگاژ نمودن و انجام مانور قطار دو تکه شده و به صورت فراری حرکت و ایجاد برخوردهای وحشتناکی را نموده که در این مورد خاص ، بارها شاهد بروز حوادثی بوده ایم",
+                    "هنگام رفتن و بیرون آمدن از بین واگنها پس از اطمینان از توقف کامل و چسبیدن تامپونها روی زانوها نشسته و در جهت حرکت وسیله نقلیه ضمن گرفتن دستگیره زیر تامپون ، خود را به سمت داخل و یا خارج کشیده و همواره سعی کنید و زن خود را به جای تمرکز روی ستون فقرات مایل به عضلات پاها نمائید تا از صدمات مهره ای و مشکلات ناشی از دیسک کمر مصون بمانید.",
+                    "بستن و باز نمودن لوله هوای واگنها و استفاده از ترمز هوای قطار حين مانور را مطابق مقررات عمومی حرکت انجام دهید و سعی کنید از عادات اشتباهی که معمولاً حین مانور صورت گرفته و در بعضی موارد مشاهده میشود که انجام مانور بدون هوا صورت می گیرد اکیداً پرهیز نمائید زیرا معمولاً عواقب غير قابل جبرانی خواهد داشت.",
+                    "تیم مانور بایستی مطابق مندرجات مقررات عمومی حرکت باشد و به هنگام اتصال و انفصال واگنها بایستی نظارت فرد سرمانورچی صورت گیرد.",
+                    "در صورتیکه انفصال لكوموتيو دارای قلاب اتوماتیک از واگن دارای قلاب زنجیری مشکل باشد میتوان با تخلیه هوا و ترمز شدن واگنها و علامت اتصال به لکوموتیوران و فشردن تامپونها باعث شد که قدری سر قلاب زنجیری بالا آمده و عمل انفصال راحت تر صورت گیرد. از عملیات تجربی که برخی مامورین در ایستگاههای مختلف انجام می دهند نظیر بلند نمودن قلاب اتومات و گذاشتن اشیائی در زیر آن اکیداً خودداری نمائید زیرا باعث ایجاد سائیدگی و بروز صدمات در محل استقرار قلاب اتوماتیک خواهد شد.",
+                    "به هنگام انجام عملیات مانور توجه ویژه ای به این نکته نمائید که مامورینی نظیر بازدید کنندگان قطار, مامورین فنی, مامورین قطار پلیس خط باردار ، مامورین سالن و سایر افراد در زیر واگنها نباشند. متاسفانه بارها شاهد از بین رفتن افرادی که به دلایل مختلف زیر واگنها بوده اندو عملیات مانور صورت پذیرفته بوده ایم .",
+                    "در مواقع انجام مانور خصوصاً شب فاصله مطمئن از قطار بگیرید و مراقب باشید که عوارضی نظیر سیم های باربندی, درب باز سالنها و نظایر آن به شما برخورد ننماید."
+                ]
+            }
+        ]
+    },
+    {
+        id: "sec-7",
+        cat: "loco",
+        page: "صفحات ۱۲ تا ۱۴",
+        title: "نحوه اتصال و انفصال لکوموتیو به واگنهای زنجیری و اتوماتیک",
+        blocks: [
+            { type: "sub", text: "- اتصال لکوموتیو به واگنهای زنجیری" },
+            { type: "para", text: "در داخل قلاب اتوماتیک لکوموتیو قلاب زنجیری نیز پیش بینی گردیده است. مانورچی دهانه حلقه یو لکوموتیو را با کف دست گرفته و با حرکت به سمت بالا و سپس با حرکت به سمت جلو حلقه یو را به قلاب واگن بیندازد." },
+            { type: "caption", diagram: 12, text: "قلاب زنجيري لكوموتيو" },
+            { type: "para", text: "پس از عملیات اتصال باید نسبت به سفت نمودن زنجیر اقدام نماید. بعد از انجام عملیات اتصال سرپنجه لوله هوا را بسته ابتدا شیر هوای واگن ( سمت مخالف لكوموتيو ) سپس شیر سمت لكوموتیو را باز میکنیم" },
+            { type: "sub", text: "- انفصال لکوموتیو از واگنهای زنجیری" },
+            { type: "para", text: "جهت انفصال قلاب لكوموتیو از واگنهای زنجیری مانورچی ابتدا باید شیر هوای دو وسیله نقلیه را ببندد به علت اینکه هوای مخزن اصلی از طریق لکوموتیو تامین میگردد و مخزن اصلی هوا در سمت لکوموتیو قرار دارد الویت بستن هوا با سمت لکوموتیو بوده سپس سمت مقابل ( واگنها ) باید بسنته شود مانورچی بایستی اطمینان کامل از بسته بودن شیر هوا را داشته باشد در غیر این صورت هوای لوله اصلی که ۵ اتمسفر میباشد صدماتی على الخصوص به سر وصورت مامور وارد و شن و ماسه موجود در لوله هوا به چشم مامور پاشیده میشود." },
+            { type: "para", text: "سپس مانورچی با دو دست طرفین سرپنجه ها را گرفته و با حرکت ملایم مچهای دست به سمت بالا لوله های هوا را از یکدیگر جدا میکند در ضمن در داخل لوله مقداری هوای مرده وجود دارد که از قدرت لازم برخوردار نمیباشد. پس از جدا نمودن لوله هوا زنچیر را شل نموده و اقدام به انفصال می نماییم." },
+            { type: "sub", text: "- اتصال لكوموتیو به واگنهای قلاب اتوماتیک" },
+            { type: "para", text: "به هنگام انجام عملیات به منظور اتصال دیزلهای قلاب اتوماتیک به واگنهای قلاب اتوماتیک بایستی دقت شود که زبانه قلاب اتوماتیک بیرون باشد." },
+            { type: "caption", diagram: 13, text: "زبانه قلاب اتوماتیک" },
+            { type: "para", text: "سپس به لکوموتیوران علامت اتصال داده تا با حرکت آهسته و بدون زدن ضربه محکم عمل اتصال صورت گیرد و پس از اتصال جهت اطمینان از درگیر شدن قلابها باید به شاخص قلاب توجه کنیم ، داخل بودن شاخص نشاندهنده در گیری قلاب میباشد و همچنین بایستی علامت دهیم تاکمی به جلو رفته و از انجام اتصال صحيح مطمئن شویم. سپس نسبت به بستن لوله هوا اقدام نموده و بعد از آن شیر هوای لکوموتیو و سپس شیر هوای واگن را باز می نماییم." },
+            { type: "sub", text: "- انفصال لكوموتیو از واگنهای قلاب اتوماتیک" },
+            { type: "para", text: "برای انفصال ابتدا شیر هواى لكوموتیووسپس شیر هوای واگن را میبندیم . سرپنچه لوله هوا را از هم جدا میکنیم یکی از دستگیره های قلاب اتوماتیک ( لکوموتیو یا واگن ) را به سمت بالا کشیده و فرمان حرکت به جلو میدهیم." },
+            { type: "caption", diagram: 14, text: "دستگیره قلاب اتوماتیک" }
+        ]
+    },
+    {
+        id: "sec-8",
+        cat: "chain",
+        page: "صفحه ۱۴",
+        title: "شناسایی اصول اتصال و انفصال سایر وسائط نقلیه به لکوموتیو و قطار",
+        blocks: [
+            { type: "para", text: "با توجه به اینکه کلیه ماشین آلات خطی و سالنهای مسافری ، رستورانها ، واگن مولد بخار ، واگن مولد برق ، قطار برف روب و نجات ، واگنهای ریل باس ......... دارای قلاب زنجیری میباشند. اتصال و انفصال آنها مانند اتصال و انفصال واگنهای قلاب زنجیری میباشد که قبلا بطور مفصل شرح داده شده است ." }
+        ]
+    },
+    {
+        id: "sec-9",
+        cat: "safety",
+        page: "صفحات ۱۴ تا ۱۶",
+        title: "شناسایی اصول رفتن و خارج شدن از بین واگنها",
+        blocks: [
+            { type: "para", text: "عملیات مانور در ایستگاهها بایستی با تکنولوژی موجود در ایستگاه و تامین ایمنی حرکت قطارها ، مامورين مانور و سلامت ناوگان برنامه ریزی گردد و از اهم ارکان اصلی مانور تنظیم و اعزام به موقع قطارها از محوطه های مانوری و اجرای دستورالعملهای فنی با سرعت تعیین شده توسط تیم مانور مطابق مقررات باید صورت پذیرد." },
+            { type: "para", text: "مسئول مانور در محوطه مانوری ، سرمانوری است قبل از شروع هر مانوری سرمانورچی به اتفاق تیم مانور و لكوموتيوران بایستی به مفاهیم یکسان رسیده و سرمانورچی موظف است دقیق و به موقع عملیات مانور را اجراء کند مامورین بایستی در محوطه مانور وحين انجام وظيفه لباس کار مناسب پوشیده ، بنحویکه هنگام رفتن و بیرون آمدن از بین واگنها و لکوموتیوها به ادوات واگن گیر نکرده و از تجهیزات فردی مانند دستکش و پوتین ایمنی بهره بگیرند." },
+            { type: "para", text: "مانورچی در هنگام انجام عملیات اتصال و انفصال واگنها و زمانی که قصد ورود به حدفاصل بین واگنها را دارد بایستی حتماً پس از توقف کامل وسایط نقلیه که تامپونهای آنها کاملاً یکدیگر چسبیده و فشرده شده باشد وارد شود و قبلاً لکوموتیوران را مطلع کرده باشد ولكوموتیوران اجازه ندارد لکوموتیو را بدون دریافت علامت حرکت توسط مسئول مانور و یا ماموری که بین واگنهاست لکوموتیو را به حرکت درآورد و هدايت لكوموتيو مانوري فقط توسط راننده لکوموتیو صورت می پذیرد و لکوموتیوران نمیتواند هدایت لکوموتیو مانوری را به کمک لکوموتیوران خود واگذار نماید." },
+            { type: "para", text: "الزامیست ماموری که به وسط واگنها جهت اتصال یا انفصال وارد میشود جهت پیش گیری از هرگونه خطر جانی از سمتی که لکوموتیوران وسر مانورچی و یا رئيس قطار مستقر هستنند وارد و یا خارج شود تا لکوموتیوران نیز که ناظر عملیات مانور میباشد ، در هنگام بروز خطرات احتمالی اقدام مناسب را بموقع وبدون فوت وقت بعمل آورد." },
+            { type: "para", text: "واگنها بایستی در دگار توقف و عمليات اتصال وانفصال باید در خطوط بدون شيب انجام گیرد و برای اینکه مانورچی تعادل و تسلط کافی را هنگام رفتن و بیرون آمدن از لای قلاب را داشته باشد باید ورود و خروج در جهت حرکت وسیله نقلیه انجام گردد." },
+            { type: "para", text: "اگر مامور مجبور باشد بین واگنهائیکه دارای قلاب اتوماتیک هستند وارد شود ( تنظیم قلاب ، بیرون آوردن زبانه قلاب ) باید منتظر بماند تا واگنها در یک فاصله امن جدا از محدوده عملیات توقف کند این فاصله باید حداقل ۲ متر باشد." },
+            { type: "para", text: "در شب و یا موقعی که امکان دید ضعیف است و از دستگاه بیسیم بی بهره باشیم ، مانورچی قبل از وارد شدن به بین واگنها باید به سمت لکوموتیوران و یا دیگر پرسنل مانوری چراغی که روشنایی خورشیدی دارد را روی زمین گذارده شود و بعد از اینکه مانورچی از بین واگنها خارج شد با بلند کردن چراغ و گفتن کلمه « تمام شد » خاتمه کار را اعلام کند ." },
+            { type: "para", text: "پرسنل مانور جهت باز کردن قلابها قبل از اینکه بین واگنها بروند باید منتظر بماند تا کلیه واگنهای ( آرایش کامل قطار ( قطار متوقف شود و مواظب موانع موجود در وسط ریلها بایستی باشد." },
+            { type: "para", text: "اتصال و انفصال واگنها در حال حرکت و همچنین از روی تامپونها و قلاب ها ممنوع میباشد." },
+            { type: "para", text: "جهت ورود و خروج بین واگنها از دستگیره زیر تامپون باید استفاده گردد در فصل سرما بعلت یخ زدگی بایستی در هنگام ورود و خروج بین واگنها احتیاط کامل نموده تا از سر خوردن جلوگیری شود." }
+        ]
+    },
+    {
+        id: "sec-10",
+        cat: "hazmat",
+        page: "صفحات ۱۶ و ۱۷",
+        title: "شناسایی اصول مانور واگنهای دارای مواد محترقه و منفجره و قابل اشتعال و خطرناک",
+        blocks: [
+            {
+                type: "bullets",
+                items: [
+                    "هنگام مانور به برچسب کالاهای خطرناک توجه شود",
+                    "از مانور ضربه ای واگنهای حامل کالااهی خطرناک کلاً خودداری شود",
+                    "مانور کالاهای خطرناک و قابل انفجار با کمال احتیاط انجام پذیرد",
+                    "سرعت مانور کالاهای خطرناک ۱۵ کیلومتر در ساعت میباشد",
+                    "از روشن کردن سیگار و کبریت و آتش کنار واگنهای مواد قابل انفجار و خطرناک پرهیز شود",
+                    "مانور واگنهای کالاهای خطرناک ویژه با سایر واگنها كلاً ممنوع است",
+                    "جوشکاری واگنهای حامل کالاهای خطرناک و قابل انفجار ممنوع است",
+                    "هنگام مانور کالاهای خطرناک و قابل انفجار در شب بجای فانوس یا چراغ نفتی که دارای شعله می باشد از چراغ قوه استفاه نمایید",
+                    "استفاده از ترمز واگنهای حامل کالاهای خطرناک ویژه و قابل انفجار چنانچه کفش ترمز چدنی باشد ممنوع است و اگر کفش ترمز کمپوزیت باشد بلامانع است.",
+                    "حداکثر دوازده محور بدون ترمز یکجا میتوان در قطار قرار داد",
+                    "حمل واگنهای کالاهای خطرناک با قطارهای مسافری و مختلط ممنوع است",
+                    "حمل واگنهای کالاهای خطرناک ویژه با قطارهای متراژی ممنوع است",
+                    "واگنهای حامل کالاهای خطرناک و قابل انفجار باید دور از تاسیسات ایستگاه نگهداری شوند",
+                    "واگنهای حامل کالاهای خطرناک ویژه باید حداقل دو واگن از واگنهای حامل ریل و تیر آهن و امثال آن فاصله داشته باشد.",
+                    "اعزام قطارهای حامل کالاهای خطرناک نسبت به سایر قطارهای باری در اولویت قرار دارد",
+                    "ترمز دستی کالاهای خطرناک ویژه دو برابر کالاهای عادی باید محاسبه شود",
+                    "واگنهای حامل کالاهای خطرناک ویژه باید بطور مستقیم سیر نماید",
+                    "اعزام واگنهای حامل کالاهای خطرناک با واگنهای خارج از گاباریت ممنوع است",
+                    "توقف لکوموتیو در کنار محل تخلیه و بارگیری کالاهای خطرناک ویژه ممنوع است"
+                ]
+            }
+        ]
+    }
+];
+
+let currentCat = "all";
+let allExpanded = true;
+
+const searchInput = document.getElementById("search-input");
+const clearBtn = document.getElementById("clear-btn");
+const sectionsList = document.getElementById("sections-list");
+const searchStatus = document.getElementById("search-status");
+const emptyState = document.getElementById("empty-state");
+const toggleAllBtn = document.getElementById("toggle-all-btn");
+
+function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildSmartRegex(query) {
+    const trimmed = query.trim();
+    if (!trimmed) return null;
+    let pattern = "";
+    for (const ch of trimmed) {
+        if (ch === "ی" || ch === "ي" || ch === "ئ") pattern += "[یيئ]";
+        else if (ch === "ک" || ch === "ك") pattern += "[کك]";
+        else if (ch === "ه" || ch === "ة") pattern += "[هة]";
+        else if (ch === "ا" || ch === "آ" || ch === "أ" || ch === "إ") pattern += "[اآأإ]";
+        else if (ch === " " || ch === "\u200c") pattern += "[\\s\\u200c]+";
+        else pattern += escapeRegExp(ch);
+    }
+    return new RegExp(pattern, "gi");
+}
+
+function escapeHTML(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function highlightText(rawText, regex) {
+    if (!regex) return escapeHTML(rawText);
+    let result = "";
+    let lastIndex = 0;
+    let match;
+    regex.lastIndex = 0;
+    while ((match = regex.exec(rawText)) !== null) {
+        if (match[0].length === 0) break;
+        result += escapeHTML(rawText.slice(lastIndex, match.index));
+        result += "<mark>" + escapeHTML(match[0]) + "</mark>";
+        lastIndex = match.index + match[0].length;
+    }
+    result += escapeHTML(rawText.slice(lastIndex));
+    return result;
+}
+
+function countMatches(rawText, regex) {
+    if (!regex) return 0;
+    const m = rawText.match(regex);
+    return m ? m.length : 0;
+}
+
+function renderSections() {
+    const query = searchInput.value;
+    const regex = buildSmartRegex(query);
+    clearBtn.classList.toggle("visible", query.trim().length > 0);
+
+    sectionsList.innerHTML = "";
+    let visibleSections = 0;
+    let totalMatches = 0;
+
+    SECTIONS_DATA.forEach(sec => {
+        if (currentCat !== "all" && sec.cat !== currentCat) return;
+
+        let secMatches = countMatches(sec.title, regex);
+        sec.blocks.forEach(b => {
+            if (b.type === "bullets") {
+                b.items.forEach(item => { secMatches += countMatches(item, regex); });
+            } else {
+                secMatches += countMatches(b.text, regex);
+            }
+        });
+
+        if (regex && secMatches === 0) return;
+
+        visibleSections++;
+        totalMatches += secMatches;
+
+        const card = document.createElement("div");
+        const shouldOpen = regex ? true : allExpanded;
+        card.className = "section-card" + (shouldOpen ? " open" : "") + (regex && secMatches > 0 ? " has-match" : "");
+
+        const matchTag = regex ? ` • ${secMatches} مورد` : "";
+        const headerHTML = `
+            <div class="section-header" onclick="toggleCard(this)">
+                <div class="section-title-wrap">
+                    <span class="page-pill">${sec.page}${matchTag}</span>
+                    <div class="section-title">${highlightText(sec.title, regex)}</div>
+                </div>
+                <span class="chevron">▼</span>
+            </div>
+        `;
+
+        let bodyContent = "";
+        sec.blocks.forEach(b => {
+            if (b.type === "sub") {
+                bodyContent += `<div class="sub-heading">${highlightText(b.text, regex)}</div>`;
+            } else if (b.type === "caption") {
+                bodyContent += `
+                    <div class="media-card" onclick="openLightbox(${b.diagram}, '${escapeHTML(b.text)}')">
+                        <div class="svg-stage">${SVG_DIAGRAMS[b.diagram] || ""}</div>
+                        <div class="media-caption-bar">
+                            <span>🎬 ${highlightText(b.text, regex)}</span>
+                            <span class="zoom-hint">بزرگ‌نمایی ↗</span>
+                        </div>
+                    </div>
+                `;
+            } else if (b.type === "bullets") {
+                const itemsHTML = b.items.map(item => `<li class="bullet-item">${highlightText(item, regex)}</li>`).join("");
+                bodyContent += `<ul class="bullet-list">${itemsHTML}</ul>`;
+            } else {
+                bodyContent += `<p class="text-para">${highlightText(b.text, regex)}</p>`;
+            }
+        });
+
+        card.innerHTML = headerHTML + `<div class="section-body">${bodyContent}</div>`;
+        sectionsList.appendChild(card);
+    });
+
+    emptyState.classList.toggle("visible", visibleSections === 0);
+
+    if (regex) {
+        searchStatus.innerHTML = `<span class="match-badge">${totalMatches} مورد</span> در ${visibleSections} بخش یافت شد`;
+    } else {
+        searchStatus.textContent = `نمایش ${visibleSections} بخش از جزوه (۱۷ صفحه)`;
+    }
+}
+
+function openLightbox(diagramId, titleText) {
+    document.getElementById("lightbox-title").textContent = titleText;
+    document.getElementById("lightbox-stage").innerHTML = SVG_DIAGRAMS[diagramId] || "";
+    document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox(e) {
+    if (e.target.id === "lightbox") forceCloseLightbox();
+}
+
+function forceCloseLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+}
+
+function toggleCard(headerEl) {
+    headerEl.parentElement.classList.toggle("open");
+}
+
+function toggleAll() {
+    allExpanded = !allExpanded;
+    toggleAllBtn.textContent = allExpanded ? "بستن همه بخش‌ها" : "باز کردن همه بخش‌ها";
+    document.querySelectorAll(".section-card").forEach(card => {
+        card.classList.toggle("open", allExpanded);
+    });
+}
+
+function setCategory(cat, btnEl) {
+    currentCat = cat;
+    document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+    btnEl.classList.add("active");
+    renderSections();
+}
+
+function quickSearch(term) {
+    searchInput.value = term;
+    currentCat = "all";
+    document.querySelectorAll(".cat-tab").forEach(t => t.classList.toggle("active", t.dataset.cat === "all"));
+    renderSections();
+}
+
+function clearSearch() {
+    searchInput.value = "";
+    renderSections();
+    searchInput.focus();
+}
+
+searchInput.addEventListener("input", renderSections);
+renderSections();
+</script>
+</body>
+</html>
